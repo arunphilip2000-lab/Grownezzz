@@ -762,6 +762,31 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
 @media (max-width:1100px){.vgrid>.vt{flex-basis:calc(33.33% - 11px)}.pair>.pc{flex-basis:calc(33.33% - 10px)}}
 @media (max-width:640px){.vgrid>.vt{flex-basis:calc(50% - 6px)}.pair>.pc{flex-basis:calc(50% - 5px)}}
 @media (max-width:380px){.vgrid>.vt,.pair>.pc{flex-basis:100%}}
+
+/* v18: field guide */
+.gd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#142C16;border-radius:32px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(20,44,22,.55);color:#FAF3DC}
+.gd-l{position:relative;padding:clamp(22px,3vw,40px);display:flex;align-items:flex-end;justify-content:center;min-height:380px;background:radial-gradient(ellipse 80% 70% at 50% 85%,color-mix(in srgb,var(--gc,#C6F432) 28%,transparent),transparent 70%)}
+.gd-l .pt{width:min(100%,430px)}
+.gd-no{position:absolute;left:clamp(20px,3vw,36px);top:clamp(16px,2.4vw,28px);font:700 11px var(--mont);letter-spacing:.24em;text-transform:uppercase;color:rgba(250,243,220,.6)}
+.gd-r{padding:clamp(24px,3.4vw,48px);display:flex;flex-direction:column;gap:18px;border-left:1px solid rgba(250,243,220,.12)}
+.gd-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.gd-tabs button{display:inline-flex;align-items:center;gap:8px;font:600 12.5px var(--sans);color:rgba(250,243,220,.82);background:rgba(250,243,220,.07);border:1px solid rgba(250,243,220,.16);border-radius:999px;padding:8px 14px;transition:background .2s,color .2s,border-color .2s}
+.gd-tabs button i{width:10px;height:10px;border-radius:50%;background:var(--c);display:block}
+.gd-tabs button:hover{background:rgba(250,243,220,.14)}
+.gd-tabs button.on{background:#C6F432;color:#142C16;border-color:#C6F432}
+.gd-r h3{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.05;margin:4px 0 0;color:#FAF3DC;text-transform:none}
+.gd-rows{display:grid;gap:0;margin:0}
+.gd-rows>div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:13px 0;border-top:1px solid rgba(250,243,220,.14)}
+.gd-rows dt{font:700 10.5px var(--mont);letter-spacing:.2em;text-transform:uppercase;color:#C6F432;padding-top:3px}
+.gd-rows dd{margin:0;color:rgba(250,243,220,.92);line-height:1.55;font-size:1rem}
+.gd-best{display:flex;flex-wrap:wrap;gap:7px}.gd-best span{font-size:.86rem;border:1px solid rgba(250,243,220,.24);border-radius:999px;padding:5px 12px}
+.gd-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.gd-act .gd-pr{font:600 1.05rem var(--sans);color:#FAF3DC;margin-right:6px}.gd-act .gd-pr small{opacity:.7;font-weight:400}
+.gd-act .btn-line{border-color:rgba(250,243,220,.4);color:#FAF3DC}.gd-act .btn-line:hover{background:#FAF3DC;color:#142C16}
+.gd-dl{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:1px dashed rgba(30,63,32,.35);border-radius:20px;padding:18px 22px}
+.gd-dl p{margin:0;color:var(--muted)}.gd-dl b{color:var(--ink);font-family:var(--display);font-weight:500;font-size:1.15rem;display:block}
+.gd-dl a{display:inline-block;text-decoration:none}
+@media (max-width:860px){.gd{grid-template-columns:1fr}.gd-r{border-left:0;border-top:1px solid rgba(250,243,220,.12)}.gd-l{min-height:300px}.gd-rows>div{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -798,6 +823,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
       <button type="button" data-go="catalog">Catalog</button>
       <button type="button" data-go="home" data-scroll="story">Our story</button>
       <button type="button" data-go="home" data-scroll="varieties">What we grow</button>
+      <button type="button" data-go="home" data-scroll="guide">Field guide</button>
       <button type="button" data-go="home" data-scroll="bundles">Bundles</button>
       <button type="button" data-go="home" data-scroll="pricing">Pricing</button>
       <button type="button" data-go="home" data-scroll="recipes">Recipes</button>
@@ -887,7 +913,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
           <div class="eyebrow"><span class="n">02.</span><span class="d">—</span><span class="t">Fair pricing</span></div>
           <div class="offer-pill" id="offer-pr" hidden></div>
           <h2>Fresh greens at fair prices</h2>
-          <p>Every variety has its own price per 100 g, starting at <span class="from-price">₹180</span>. Choose your variety and weight, and pay only for what you order.</p>
+          <p>Prices by variety, starting at <span class="from-price">₹300</span> for 50 g. Bigger packs cost less per gram. Choose your variety and weight, and pay only for what you order.</p>
         </div>
         <div class="plans" id="plans"></div>
         <p class="pr-note">These are starting prices. The exact price of each variety is shown in the catalog when you pick it.</p>
@@ -899,7 +925,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
         <div class="strip-head"><p class="kicker">How it works</p><h2 class="sec-h">Ordering takes three steps</h2></div>
         <ol class="steps3">
           <li><span class="n">1</span><b>Pick your greens</b><span class="d">Seven varieties, each shown as a real tray photo.</span></li>
-          <li><span class="n">2</span><b>Choose a weight</b><span class="d">100 g, 200 g, 500 g, 1 kg or any bigger quantity. Prices start at <span class="from-price">₹180</span> per 100 g.</span></li>
+          <li><span class="n">2</span><b>Choose a weight</b><span class="d">50 g, 100 g, 150 g, 200 g, 500 g, 1 kg or any bigger quantity. Prices start at <span class="from-price">₹300</span> for 50 g.</span></li>
           <li><span class="n">3</span><b>Place your order</b><span class="d">Choose your delivery day and time. We confirm the price and time by phone.</span></li>
         </ol>
       </div>
@@ -913,7 +939,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
           <div class="nums"><span class="n">01.</span><span class="d">—</span><span class="t">Meet your growers</span></div>
           <h2 class="sec-h">A small Bengaluru farm, one tray at a time.</h2>
           <p>Grownezzz is a small microgreens grower in Bengaluru. We sow in trays, watch them closely, and cut your greens only after you order, so what reaches your kitchen is as fresh as it can be.</p>
-          <p>We keep things simple on purpose: a handful of varieties we know well, one fair price per 100 g, and a person on the other end of the phone when you need us.</p>
+          <p>We keep things simple on purpose: a handful of varieties we know well, fair prices by pack size, and a person on the other end of the phone when you need us.</p>
           <div class="cta-row" style="margin-top:24px"><button class="cta" type="button" data-go="catalog">Shop the catalog <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div>
         </div>
         <div class="about-card">
@@ -935,7 +961,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
         <div class="fact"><big>7–14</big><b>days to harvest</b><span>From seed to cut in one to two weeks, depending on the variety.</span></div>
         <div class="fact"><big>7</big><b>varieties</b><span>From sweet pea shoot to peppery radish and earthy beetroot.</span></div>
         <div class="fact"><big>0</big><b>cooking needed</b><span>Rinse gently and eat raw, as a topping, a side or a garnish.</span></div>
-        <div class="fact"><big>1</big><b>flat price</b><span>The same fair price per 100 g across the whole range.</span></div>
+        <div class="fact"><big>1</big><b>fair prices</b><span>Clear pack prices for every variety. Bigger packs cost less per gram.</span></div>
       </div>
     </div></section>
 
@@ -946,16 +972,37 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
       <div class="vgrid" id="vgrid"></div>
     </div></section>
 
+    <section class="sx" id="guide"><div class="wrap">
+      <div class="nums"><span class="n">04.</span><span class="d">—</span><span class="t">Field guide</span></div>
+      <h2 class="sec-h">Know your greens.</h2>
+      <p class="lead">What each one tastes like, how it feels, and what to put it on.</p>
+      <div class="gd" id="gd">
+        <div class="gd-l"><span class="gd-no" id="gd-no">01 / 07</span><div class="pt" id="gd-pt" role="img" aria-label="Tray photo of the selected microgreen"></div></div>
+        <div class="gd-r">
+          <div class="gd-tabs" id="gd-tabs" role="tablist" aria-label="Choose a variety"></div>
+          <h3 id="gd-name"></h3>
+          <dl class="gd-rows">
+            <div><dt>Taste</dt><dd id="gd-taste"></dd></div>
+            <div><dt>Texture</dt><dd id="gd-tex"></dd></div>
+            <div><dt>Looks</dt><dd id="gd-look"></dd></div>
+            <div><dt>Best with</dt><dd><div class="gd-best" id="gd-best"></div></dd></div>
+          </dl>
+          <div class="gd-act"><span class="gd-pr" id="gd-pr"></span><button class="btn" type="button" id="gd-add">Add 50 g</button><button class="btn-line" type="button" id="gd-cat">See in catalog</button></div>
+        </div>
+      </div>
+      <div class="gd-dl"><p><b>The Grownezzz product catalog</b>All seven varieties, prices and bundles on printable pages.</p><a class="btn-line" href="catalog.html" target="_blank" rel="noopener">Open the catalog</a></div>
+    </div></section>
+
     <section class="sx" id="bundles" style="background:var(--ivory2)"><div class="wrap">
-      <div class="nums"><span class="n">04.</span><span class="d">—</span><span class="t">Choose your bundle</span></div>
+      <div class="nums"><span class="n">05.</span><span class="d">—</span><span class="t">Choose your bundle</span></div>
       <h2 class="sec-h">Ready-made, ready to eat.</h2>
       <p class="lead">Not sure where to start? Add a bundle to your order in one tap, then change anything you like at checkout.</p>
       <div class="bund" id="bund"></div>
-      <p class="bd-note">Bundles are priced at our normal rate per 100 g. Want something repeating every week? Message us and we will set it up.</p>
+      <p class="bd-note">Bundles are priced at our normal pack prices. Want something repeating every week? Message us and we will set it up.</p>
     </div></section>
 
     <section class="sx" id="recipes"><div class="wrap">
-      <div class="nums"><span class="n">05.</span><span class="d">—</span><span class="t">How to use microgreens</span></div>
+      <div class="nums"><span class="n">06.</span><span class="d">—</span><span class="t">How to use microgreens</span></div>
       <h2 class="sec-h">Six easy ways to enjoy them.</h2>
       <p class="lead">No recipe needed. A small handful, added at the end, does the job.</p>
       <div class="recipes" id="recipe-g"></div>
@@ -964,7 +1011,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
       <div class="pair" id="pair-g"></div>
       <p class="bd-note" style="margin-top:18px">Add microgreens at the end. Heat wilts them, so keep them off the stove.</p>
       <div class="rc-join">
-        <div><h3>Get new ideas by message</h3><p>Join our community for simple recipes, new varieties and early offers.</p></div>
+        <div><h3>Get new ideas by message</h3><p>Join our community for simple recipes, new varieties and updates.</p></div>
         <div class="rc-form"><input id="rc-name" placeholder="Your name" autocomplete="name"><input id="rc-contact" placeholder="Email or WhatsApp number" autocomplete="email"><button type="button" id="rc-go">Send me ideas</button><p class="m" id="rc-msg" role="status"></p></div>
       </div>
     </div></section>
@@ -1014,7 +1061,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
           <p class="rate" id="b-rate"></p>
           <div class="chips" id="chips" role="group" aria-label="Weight"></div>
           <div class="custom" id="custom"><label for="c-g">Grams</label><input id="c-g" type="number" min="1100" step="100" value="1500" inputmode="numeric"></div>
-          <div class="total-line"><span>Price</span><b id="b-price">₹180</b></div>
+          <div class="total-line"><span>Price</span><b id="b-price">₹570</b></div>
           <p class="field-note good" id="b-offer" hidden></p>
           <button class="btn-flavor" type="button" id="add">Add to order</button>
           <p class="msg" id="b-msg" role="status"></p>
@@ -1076,7 +1123,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
 <footer class="foot" id="footer">
   <div class="f-in" id="f-in">
     <div class="f-news f-item" style="--i:0">
-      <div class="f-news-t"><p class="f-eyebrow">Our community</p><h3>Join our community for a healthier future</h3><p class="f-lead">Healthy eating tips, new varieties and early offers, shared with people who care about eating well.</p></div>
+      <div class="f-news-t"><p class="f-eyebrow">Our community</p><h3>Join our community for a healthier future</h3><p class="f-lead">Healthy eating tips, new varieties and updates, shared with people who care about eating well.</p></div>
       <div class="f-join">
         <div class="f-row">
           <label class="f-field"><span class="sr">Your name</span><input id="cm-name" placeholder="Your name" autocomplete="name"></label>
@@ -1096,7 +1143,7 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
       </div>
       <div class="f-links">
         <div><h4>Shop</h4><ul><li><button type="button" data-go="catalog">Catalog</button></li><li><button type="button" data-go="home" data-scroll="pricing">Pricing</button></li><li><button type="button" data-go="order">Your order</button></li><li><button type="button" data-go="track">Track order</button></li></ul></div>
-        <div><h4>Explore</h4><ul><li><button type="button" data-go="home" data-scroll="story">Our story</button></li><li><button type="button" data-go="home" data-scroll="bundles">Bundles</button></li><li><button type="button" data-go="home" data-scroll="recipes">Recipes</button></li><li><button type="button" data-go="home" data-scroll="faq">FAQ</button></li></ul></div>
+        <div><h4>Explore</h4><ul><li><button type="button" data-go="home" data-scroll="story">Our story</button></li><li><button type="button" data-go="home" data-scroll="guide">Field guide</button></li><li><button type="button" data-go="home" data-scroll="bundles">Bundles</button></li><li><button type="button" data-go="home" data-scroll="recipes">Recipes</button></li><li><button type="button" data-go="home" data-scroll="faq">FAQ</button></li></ul></div>
         <div><h4>Varieties</h4><ul><li><button type="button" data-var="1">Red radish</button></li><li><button type="button" data-var="0">Sunflower</button></li><li><button type="button" data-var="3">Pea shoot</button></li><li><button type="button" data-var="6">Beetroot</button></li></ul></div>
         <div class="wide"><h4>Get in touch</h4><ul><li id="f-tel" hidden><a id="f-tel-a" href="#"></a></li><li id="f-wa" hidden><a id="f-wa-a" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></li></ul></div>
       </div>
@@ -1112,11 +1159,13 @@ html.intro-on .intro{display:grid;animation:introSafe .01s 4.5s forwards}
 // Paste your Google Apps Script web app link here (ends with /exec). Orders, messages and newsletter sign-ups then go into your Google Sheet.
 var ORDER_URL = "https://script.google.com/macros/s/AKfycbxE9T0LBju_lTA5_WMDPxtkcwZSbe16cNOrmNxUH55HVLRJyH_VtyZu3pvgX2OBDBb3/exec";
 var WHATSAPP = "919731074385";            // your number with country code, digits only, e.g. "919876543210". Leave empty to hide the WhatsApp links.
-var PRICE_PER_100 = 180;      // ₹ per 100 g, same for every variety
-var WEIGHTS = [100, 200, 500, 1000];
+var PRICE_PER_100 = 600;      // fallback only. Each variety below has its own p = ₹ per 100 g at the 50 g rate, i.e. twice its 50 g price (before pack discounts)
+var WEIGHTS = [50, 100, 150, 200, 500, 1000];
+/* Pack discounts: bigger packs cost less per gram. [from grams, % off the 50 g rate] */
+var TIERS = [[1000, 20], [500, 15], [200, 10], [150, 8], [100, 5], [0, 0]];
 var COMMUNITY_URL = "";       // optional: your WhatsApp or Instagram community invite link. Shown to people after they join
 var GA_ID = "";               // Google Analytics 4 Measurement ID, like "G-XXXXXXXXXX". Leave empty to switch tracking off.
-var OFFER = {on:true, pct:20, code:"LAUNCH20", text:"20% off your first order"};   // launch offer. Set on:false to switch it off (also set LAUNCH_ON in the Google script)
+var OFFER = {on:false, pct:20, code:"LAUNCH20", text:"20% off your first order"};   // launch offer is OFF: no discounts are given. Set on:true to bring it back (also set LAUNCH_ON in the Google script)
 var SLOTS = [   // preferred delivery slots. Edit the times to suit you; start = the hour the slot begins (24 h)
   {label:"Morning", time:"7 – 10 am", start:7},
   {label:"Late morning", time:"10 am – 1 pm", start:10},
@@ -1135,7 +1184,8 @@ function rateOf(name){                       // price per 100 g of a variety. Wi
   var low = 1e9; for (var i = 0; i < VARIETIES.length; i++) { if (VARIETIES[i].name === name) return VARIETIES[i].p; if (VARIETIES[i].p < low) low = VARIETIES[i].p; }
   return low;
 }
-var priceFor = function(g, name){ return Math.round(g / 100 * rateOf(name)); };
+var discOf = function(g){ for (var i = 0; i < TIERS.length; i++) if (g >= TIERS[i][0]) return TIERS[i][1]; return 0; };
+var priceFor = function(g, name){ return Math.round(g / 100 * rateOf(name) * (1 - discOf(g) / 100) / 5) * 5; };   // rounded to the nearest ₹5
 var weightLabel = function(g){ return g >= 1000 && g % 1000 === 0 ? (g/1000) + " kg" : g + " g"; };
 
 /* ============ Google Analytics 4 ============ */
@@ -1151,13 +1201,13 @@ function gaItem(name, g, q){ return {item_id:name.toLowerCase().replace(/\s+/g, 
 function gaItems(){ return cart.map(function(l){ return gaItem(l.name, l.g, l.q); }); }
 
 var VARIETIES = [
-  {name:"Sunflower",   note:"Nutty and juicy, with thick, crisp shoots.",                         stem:"#C9D98A", leaf:"#4C8A2B", fl:"#E8D65C", p:PRICE_PER_100, g:{h:1.00,L:.46,W:.25,k:.85,notch:.10,d:.70,t:.022,acc:"#6F9A2F",husk:.45,huskC:"#2B2219"}},
-  {name:"Red radish",      note:"Crunchy and peppery, with bright pink-red stems. Good on sandwiches and eggs.", stem:"#C42A62", leaf:"#3C7A27", fl:"#F0508A", p:PRICE_PER_100, g:{h:1.15,L:.36,W:.21,k:.75,notch:.55,d:.95,t:.014,acc:"#7C9A2B",husk:.10,huskC:"#A88B52"}},
-  {name:"Purple radish", note:"Crunchy and peppery, with deep purple stems. A striking garnish.",                             stem:"#8E3F9A", leaf:"#4C7344", fl:"#B66AD1", p:PRICE_PER_100, g:{h:1.00,L:.33,W:.19,k:.80,notch:.45,d:.92,t:.012,acc:"#6B4A86",husk:.05,huskC:"#5B4A3A"}},
-  {name:"Pea shoot",         note:"Sweet and tender, tastes like fresh peas.",                           stem:"#BFE08F", leaf:"#3F8F34", fl:"#A8E27A", p:PRICE_PER_100, g:{h:1.45,L:.38,W:.17,k:.65,notch:0,d:.55,t:.016,acc:"#5FAE46",husk:0,huskC:"#8A7A4A"}},
-  {name:"Broccoli",    note:"Mild and fresh, with a gentle green taste. Easy for first-timers.",       stem:"#A7CF73", leaf:"#2F7D32", fl:"#7ED66A", p:PRICE_PER_100, g:{h:.90,L:.31,W:.17,k:.80,notch:.35,d:.95,t:.012,acc:"#4C8F3A",husk:.05,huskC:"#6B5A3A"}},
-  {name:"Red amaranth",    note:"Soft and earthy, with magenta-red leaves and stems.",                           stem:"#C42A64", leaf:"#A32A56", fl:"#EE4F86", p:PRICE_PER_100, g:{h:.95,L:.32,W:.16,k:.70,notch:.20,d:.95,t:.012,acc:"#5C8F2E",husk:.08,huskC:"#7A4A3A"}},
-  {name:"Beetroot",    note:"Earthy and mild, with deep red stems.",                               stem:"#9E0E32", leaf:"#2F6A27", fl:"#E8365F", p:PRICE_PER_100, g:{h:1.20,L:.44,W:.12,k:.60,notch:0,d:.95,t:.013,acc:"#8A4A2C",husk:.30,huskC:"#B4944E"}}
+  {name:"Sunflower",   note:"Nutty and juicy, with thick, crisp shoots.",                         stem:"#C9D98A", leaf:"#4C8A2B", fl:"#E8D65C", p:600, g:{h:1.00,L:.46,W:.25,k:.85,notch:.10,d:.70,t:.022,acc:"#6F9A2F",husk:.45,huskC:"#2B2219"}},
+  {name:"Red radish",      note:"Crunchy and peppery, with bright pink-red stems. Good on sandwiches and eggs.", stem:"#C42A62", leaf:"#3C7A27", fl:"#F0508A", p:700, g:{h:1.15,L:.36,W:.21,k:.75,notch:.55,d:.95,t:.014,acc:"#7C9A2B",husk:.10,huskC:"#A88B52"}},
+  {name:"Purple radish", note:"Crunchy and peppery, with deep purple stems. A striking garnish.",                             stem:"#8E3F9A", leaf:"#4C7344", fl:"#B66AD1", p:750, g:{h:1.00,L:.33,W:.19,k:.80,notch:.45,d:.92,t:.012,acc:"#6B4A86",husk:.05,huskC:"#5B4A3A"}},
+  {name:"Pea shoot",         note:"Sweet and tender, tastes like fresh peas.",                           stem:"#BFE08F", leaf:"#3F8F34", fl:"#A8E27A", p:600, g:{h:1.45,L:.38,W:.17,k:.65,notch:0,d:.55,t:.016,acc:"#5FAE46",husk:0,huskC:"#8A7A4A"}},
+  {name:"Broccoli",    note:"Mild and fresh, with a gentle green taste. Easy for first-timers.",       stem:"#A7CF73", leaf:"#2F7D32", fl:"#7ED66A", p:750, g:{h:.90,L:.31,W:.17,k:.80,notch:.35,d:.95,t:.012,acc:"#4C8F3A",husk:.05,huskC:"#6B5A3A"}},
+  {name:"Red amaranth",    note:"Soft and earthy, with magenta-red leaves and stems.",                           stem:"#C42A64", leaf:"#A32A56", fl:"#EE4F86", p:750, g:{h:.95,L:.32,W:.16,k:.70,notch:.20,d:.95,t:.012,acc:"#5C8F2E",husk:.08,huskC:"#7A4A3A"}},
+  {name:"Beetroot",    note:"Earthy and mild, with deep red stems.",                               stem:"#9E0E32", leaf:"#2F6A27", fl:"#E8365F", p:700, g:{h:1.20,L:.44,W:.12,k:.60,notch:0,d:.95,t:.013,acc:"#8A4A2C",husk:.30,huskC:"#B4944E"}}
 ];
 
 /* ============ 3D helpers ============ */
@@ -1461,10 +1511,10 @@ $("#cm-go").addEventListener("click", function(){
 
 /* ============ pricing rows ============ */
 var PLANS = [
-  {name:"Starter", desc:"Perfect for trying a variety or two.", price:rupee(priceFor(100)), cap:"100 g pack", g:100, ic:"sun",
-   feats:[["100 g", rupee(priceFor(100))], ["200 g", rupee(priceFor(200))], ["Starts at", rupee(priceFor(100)) + " / 100 g"], ["Varieties", "Any of 7"]]},
+  {name:"Starter", desc:"Perfect for trying a variety or two.", price:rupee(priceFor(50)), cap:"50 g pack", g:50, ic:"sun",
+   feats:[["50 g", rupee(priceFor(50))], ["100 g", rupee(priceFor(100))], ["200 g", rupee(priceFor(200))], ["Varieties", "Any of 7"]]},
   {name:"Family", desc:"A good size for a week of salads and sandwiches.", price:rupee(priceFor(500)), cap:"500 g pack", g:500, ic:"box",
-   feats:[["Weight", "500 g"], ["Price", rupee(priceFor(500))], ["Starts at", rupee(priceFor(100)) + " / 100 g"], ["Varieties", "Any of 7"]]},
+   feats:[["Weight", "500 g"], ["Price", rupee(priceFor(500))], ["Per 100 g", rupee(Math.round(priceFor(500) / 5))], ["Varieties", "Any of 7"]]},
   {name:"Bulk", desc:"For kitchens, cafés and large orders.", price:rupee(priceFor(1000)), cap:"1 kg pack", g:1000, ic:"layers",
    feats:[["1 kg", rupee(priceFor(1000))], ["2 kg", rupee(priceFor(2000))], ["5 kg", rupee(priceFor(5000))], ["Above 1 kg", "Any quantity"]]}
 ];
@@ -1509,7 +1559,7 @@ function refreshPrice(){
   var g = gramsNow();
   var vn = VARIETIES[cur].name, vp = priceFor(g, vn);
   $("#b-price").textContent = g > 0 ? rupee(vp) : "–";
-  $("#b-rate").textContent = vn + ": " + rupee(rateOf(vn)) + " per 100 g.";
+  $("#b-rate").textContent = vn + ": " + rupee(priceFor(50, vn)) + " for 50 g. Bigger packs cost less per gram.";
   $$("#chips .chip").forEach(function(c){ if (c.dataset.g !== "custom") c.querySelector("small").textContent = rupee(priceFor(+c.dataset.g, vn)); });
   var bo = $("#b-offer");
   if (OFFER.on && g > 0) { bo.hidden = false; bo.textContent = "Launch offer: " + rupee(vp - Math.round(vp * OFFER.pct / 100)) + " on your first order"; } else bo.hidden = true;
@@ -1903,7 +1953,7 @@ var TIPLIST = (function(){ var all = [];
   setInterval(check, 60000); document.addEventListener("visibilitychange", function(){ if (!document.hidden) check(); });
   window.__tips = {list:TIPLIST, N:N};
 })();
-$$(".from-price").forEach(function(el){ el.textContent = rupee(priceFor(100)); });
+$$(".from-price").forEach(function(el){ el.textContent = rupee(priceFor(50)); });
 
 /* ============ hero 3D box: cycles through the varieties ============ */
 var heroTray = null;
@@ -2010,10 +2060,10 @@ var FAQS = [
   ["How long do microgreens last?","Store them in the fridge, kept dry and in their container. Most varieties stay fresh for around five to seven days. Rinse gently just before eating."],
   ["Which variety should I start with?","Pea shoot, broccoli and sunflower are mild and easy. Red and purple radish are peppery and crunchy. The Salad Five bundle gives you a bit of everything."],
   ["What if I am not home for delivery?","You choose a delivery day and time slot when you order, and we confirm it by phone. If plans change, call or message us and we will move it."],
-  ["Is there a minimum order or contract?","The smallest order is 100 g of one variety. There is no contract and no subscription, so you order only when you want to."],
+  ["Is there a minimum order or contract?","The smallest order is 50 g of one variety. There is no contract and no subscription, so you order only when you want to."],
   ["Where do you deliver?","We deliver within Bengaluru. Add your address when you order and we will confirm that we can reach you."],
   ["Are they safe to eat raw?","Yes, microgreens are meant to be eaten raw. Give them a gentle rinse before you eat, as you would with any fresh herb."],
-  ["How does pricing work?","Every variety is priced per 100 g at the same flat rate. Orders of 200 g, 500 g, 1 kg and larger are simply multiples of that. New customers get a launch offer on their first order."]
+  ["How does pricing work?","The price depends on the variety and the pack size. 50 g is ₹300 for sunflower and pea shoot, ₹350 for red radish and beetroot, and ₹375 for broccoli, purple radish and red amaranth. Bigger packs cost less per gram: 100 g is 5% off, 150 g is 8% off, 200 g is 10% off, 500 g is 15% off and 1 kg is 20% off."]
 ];
 var INFO = {
   delivery:["Delivery information","<h4>Where</h4><p>We deliver within Bengaluru. Share your full address and pincode when you order, and we will confirm that we can reach you.</p><h4>When</h4><p>Pick a day and a time slot at checkout. Please order a few hours ahead, as we cut your greens fresh for each order.</p><h4>Cost and confirmation</h4><p>We confirm the delivery charge, the final price and the time by phone before we dispatch.</p><h4>Problem with an order?</h4><p>Call or message us the same day and we will make it right.</p>"],
@@ -2021,7 +2071,7 @@ var INFO = {
 };
 (function(){
   $("#vgrid").innerHTML = VARIETIES.map(function(v, i){
-    return '<button type="button" class="vt rv" data-var="' + i + '" style="--c:' + v.stem + ';--rd:' + (i % 5) * .06 + 's"><span class="sw"></span><h3>' + esc(v.name) + '</h3><span class="tag">' + esc(v.tag) + '</span><span class="pr">' + rupee(priceFor(100, v.name)) + ' / 100 g</span></button>';
+    return '<button type="button" class="vt rv" data-var="' + i + '" style="--c:' + v.stem + ';--rd:' + (i % 5) * .06 + 's"><span class="sw"></span><h3>' + esc(v.name) + '</h3><span class="tag">' + esc(v.tag) + '</span><span class="pr">' + 'From ' + rupee(priceFor(50, v.name)) + ' / 50 g</span></button>';
   }).join("");
   $("#bund").innerHTML = BUNDLES.map(function(b, bi){
     var tot = b.items.reduce(function(s, it){ return s + priceFor(it[1], it[0]); }, 0), g = b.items.reduce(function(s, it){ return s + it[1]; }, 0);
@@ -2035,6 +2085,43 @@ var INFO = {
   var soc = [[INSTAGRAM, "ig", "Instagram"], [FACEBOOK, "fb", "Facebook"]].filter(function(x){ return /^https?:\/\//.test(x[0]); });
   if (soc.length) { var el = $("#f-soc"); el.innerHTML = soc.map(function(x){ return '<a href="' + x[0] + '" target="_blank" rel="noopener" aria-label="' + x[2] + '">' + $("#ic-" + x[1]).outerHTML.replace(/id="[^"]*"/, "") + '</a>'; }).join(""); el.hidden = false; }
   if (OFFER && OFFER.on) $("#ann-off").textContent = OFFER.text;
+})();
+
+/* ============ field guide ============ */
+var GUIDE = [
+  {taste:"Nutty and clean, with a juicy snap.", tex:"Thick, crisp stems and soft, round leaves.", look:"Pale green stems, deep green leaves.", best:["Salads","Rice and grain bowls","Wraps","Hummus and dips","Stir-fries"]},
+  {taste:"Peppery, with a quick and mild heat.", tex:"Crunchy, slim stems.", look:"Pink-red stems, bright green leaves.", best:["Egg dishes","Avocado toast","Tacos","Sandwiches","Chaat"]},
+  {taste:"Peppery and crisp, with a deeper bite.", tex:"Crunchy, slim stems.", look:"Deep purple stems, green leaves.", best:["Tacos","Burgers","Rice bowls","Slaws","Plating"]},
+  {taste:"Sweet and fresh, like young peas.", tex:"Tender stems, soft leaves.", look:"Pale green stems, round bright leaves.", best:["Pasta","Fried rice","Omelettes","Fish","Fresh salads"]},
+  {taste:"Mild and fresh, with a faint peppery edge.", tex:"Fine, delicate stems.", look:"Pale stems, small green leaves.", best:["Noodles","Omelettes","Soups","Roasted vegetables","Salads"]},
+  {taste:"Soft and earthy, lightly sweet.", tex:"Silky, tender leaves.", look:"Magenta-red stems and leaves.", best:["Ramen","Sushi","Rice bowls","Cheese boards","Plating"]},
+  {taste:"Earthy and gently sweet, with a mineral finish.", tex:"Smooth, tender stems.", look:"Deep red stems, green-red leaves.", best:["Paneer","Hummus","Roasted vegetables","Salads","Grilled meats"]}
+];
+(function(){
+  var gi = 0, root = $("#gd");
+  $("#gd-tabs").innerHTML = VARIETIES.map(function(v, i){ return '<button type="button" role="tab" data-g="' + i + '" style="--c:' + v.stem + '"><i></i>' + esc(v.name) + '</button>'; }).join("");
+  function pick(i, anim){
+    gi = i; var v = VARIETIES[i], d = GUIDE[i];
+    [].slice.call(root.querySelectorAll(".gd-tabs button")).forEach(function(b, k){ b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    root.querySelector(".gd-l").style.setProperty("--gc", v.stem);
+    $("#gd-no").textContent = (i < 9 ? "0" : "") + (i + 1) + " / 0" + VARIETIES.length;
+    $("#gd-name").textContent = v.name; $("#gd-taste").textContent = d.taste; $("#gd-tex").textContent = d.tex; $("#gd-look").textContent = d.look;
+    $("#gd-best").innerHTML = d.best.map(function(x){ return "<span>" + esc(x) + "</span>"; }).join("");
+    $("#gd-pr").innerHTML = "From " + rupee(priceFor(50, v.name)) + " <small>/ 50 g</small>";
+    if (anim) growPT($("#gd-pt"), v); else { buildPT($("#gd-pt")); applyPhoto($("#gd-pt"), v.name); var f = $("#gd-pt .fol"); if (f) f.style.setProperty("--rv", "135%"); }
+  }
+  $("#gd-tabs").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (b) pick(+b.dataset.g, true); });
+  $("#gd-add").addEventListener("click", function(){
+    var v = VARIETIES[gi], f = cart.filter(function(l){ return l.name === v.name && l.g === 50; })[0];
+    if (f) f.q += 1; else cart.push({name:v.name, g:50, q:1});
+    track("add_to_cart", {currency:"INR", value:priceFor(50, v.name), items:[gaItem(v.name, 50, 1)]});
+    toast("Added 50 g of " + v.name.toLowerCase() + " to your order"); updateCounts(); renderCart();
+  });
+  $("#gd-cat").addEventListener("click", function(){ select(gi, true); show("catalog"); });
+  pick(0, false);
+  var seen = false;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(en, ob){ if (en[0].isIntersecting && !seen) { seen = true; growPT($("#gd-pt"), VARIETIES[gi]); ob.disconnect(); } }, {threshold:.35}).observe(root);
+  else growPT($("#gd-pt"), VARIETIES[gi]);
 })();
 document.addEventListener("click", function(e){
   var bb = e.target.closest("[data-bund]");
